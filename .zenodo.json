@@ -1,0 +1,33 @@
+{
+  "title": "Identity-Protected Recency Transport: A boundary triplet, a protected mode, and a shadow over a finite Petersson interval",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>In a rod with insulated ends the temperature evens out. What stays is a constant, the one mode that is not damped. A sequence model that carries part of its content forward without loss needs a transport operator with such a distinguished, undamped mode. We construct one. On a finite Petersson interval of recencies, the weight-k recency operator sends the constant function to zero. A Liouville unitary conjugates this operator to the explicit Schrödinger Hamiltonian H<sub>α</sub> = −∂<sub>t</sub><sup>2</sup>+α<sup>2</sup>, α = (k−1)/2, and turns the constant into e<sup>αt</sup>. We read the self-adjoint extensions of H<sub>α</sub>, that is, the allowed conditions at the ends, off a boundary triplet. A single Robin parameter, β = α, makes e<sup>αt</sup> a mode of energy zero, below a purely oscillatory tower λ<sub>n</sub> = α<sup>2</sup>+n<sup>2</sup>π<sup>2</sup>/L<sup>2</sup>. The shadow then comes from the functional calculus: it is the spectral projection Sh<sub>r</sub> = ∑<sub>n &lt; r</sub>P<sub>n</sub>. It is meant to carry the boundary data of one session forward to the next. How to make this transfer precise is an open problem.</p><p>The states take values in a carrier that is graded by (ℤ/2)<sup>3</sup>, three bits of charge. The transport respects this bit-grading, so transported states keep their charge. For a general self-adjoint boundary B, transmission from one charge to another is governed by an explicit leakage commutator. The spectral data also fit a dictionary to the harmonic-Maass / Mp<sub>2</sub> register at k = 3/2. Its limit symbol is a theorem: as the interval grows at both ends, the spectral measure of the lowest-weight vector converges to |Γ(k/2+iξ)|<sup>2</sup>dξ up to a constant. The rest of the dictionary is stated as analogy. The carrier over which the transport acts, and its exceptional content, are the subject of the companion paper.</p><p>This record has the paper (PDF and LaTeX source). Lean 4 proofs of results of the paper are in the repository <a href=\"https://github.com/johnzfitch/lean-proofs\">lean-proofs</a>. The paper is licensed CC BY 4.0.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "boundary triplet",
+    "self-adjoint extension",
+    "Schrödinger operator",
+    "Robin boundary condition",
+    "spectral projection",
+    "recency"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/johnzfitch/lean-proofs",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

@@ -1,0 +1,772 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+
+% ---- local convenience macros (document preamble; kit .sty untouched) ----
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\spann}{span}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\Jalg}{\mathrm{H}_3(\mathbb{O})}
+\newcommand{\Jzero}{J^{\circ}}
+\newcommand{\ff}{\mathfrak{f}_4}
+\newcommand{\Ob}{\mathcal{O}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Lop}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\Krein}{\mathcal{K}}
+\newcommand{\rt}{\mathrm{rt}}
+\newcommand{\tg}{\mathrm{tar}}
+\newcommand{\dm}{\mathrm{dom}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Dtar}{\Delta_{\tg}}
+\newcommand{\Odom}{\Omega_{\dm}}
+\newcommand{\inner}[2]{\langle #1, #2\rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\rep}[1]{\mathbf{#1}}
+\newcommand{\tiernote}[1]{{\normalfont\footnotesize\scshape (Tier:\ #1.)}}
+\newcommand{\Qg}{\mathsf{Q}}
+\newcommand{\sP}{\mathsf{P}}
+\providecommand{\coloneqq}{\mathrel{\mathop:}=}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{16pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{16pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{8pt plus 2pt}
+\setlength{\belowdisplayshortskip}{8pt plus 2pt}
+\newcommand{\etchgridhead}[1]{{\ttfamily\footnotesize #1}}
+
+% open-problem environment (kit has none); tier-3 style, own counter
+\theoremstyle{esmath-tier3}
+\newtheorem{problem}{Problem}[section]
+\crefname{problem}{Problem}{Problems}
+\Crefname{problem}{Problem}{Problems}
+
+\begin{document}
+
+\begin{center}
+\estitle{Identity-Protected Recency Transport}\\[4pt]
+\essubtitle{A boundary triplet, a protected mode, and a shadow over a
+finite Petersson interval}\\[8pt]
+{\normalfont John Zachary Fitch}\\[2pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+{\itshape Every Context Casts a Shadow\, \textemdash\, Working paper}\\[3pt]
+{\eshead\footnotesize June 2026, revised December 2026}
+\end{center}
+
+\esrule
+
+\begin{abstract}
+\noindent
+In a rod with insulated ends the temperature evens out. What stays is a constant, the one mode that
+is not damped. A sequence model that carries part of its content forward without loss needs a
+transport operator with such a distinguished, undamped mode. We construct one. On a finite Petersson
+interval of recencies, the weight-$k$ recency operator sends the constant function to zero. A
+Liouville unitary conjugates this operator to the explicit Schr\"odinger Hamiltonian
+$H_{\alpha}=-\partial_{t}^{2}+\alpha^{2}$, $\alpha=(k-1)/2$, and turns the constant into $e^{\alpha
+t}$. We read the self-adjoint extensions of $H_{\alpha}$, that is, the allowed conditions at the
+ends, off a boundary triplet. A single Robin parameter, $\beta=\alpha$, makes $e^{\alpha t}$ a mode
+of energy zero, below a purely oscillatory tower $\lambda_{n}=\alpha^{2}+n^{2}\pi^{2}/L^{2}$. The
+shadow then comes from the functional calculus: it is the spectral projection
+$\Sh_{r}=\sum_{n<r}\sP_{n}$. It is meant to carry the boundary data of one session forward to the
+next. How to make this transfer precise is an open problem.
+
+The states take values in a carrier that is graded by $(\mathbb{Z}/2)^{3}$, three bits of
+charge. The transport respects this bit-grading, so transported states keep their charge.
+For a general self-adjoint boundary $B$, transmission from one charge to another is governed
+by an explicit leakage commutator. The spectral data also fit a dictionary to the
+harmonic-Maass / $\mathrm{Mp}_{2}$ register at $k=\tfrac32$. Its limit symbol is a theorem:
+as the interval grows at both ends, the spectral measure of the lowest-weight vector
+converges to $|\Gamma(\tfrac k2+i\xi)|^{2}d\xi$ up to a constant. The rest of the dictionary
+is stated as analogy. The carrier over which the transport acts, and its exceptional
+content, are the subject of the companion paper.
+\end{abstract}
+
+\esrule
+
+\section{Introduction}
+
+Heat a rod whose ends are insulated, and wait. The bumps in the temperature even out, and what
+is left is the same temperature everywhere. In formulas, take $-d^{2}/dt^{2}$ on the interval
+$(0,L)$ with the conditions $u'(0)=u'(L)=0$. Its modes are the constant function, with
+eigenvalue $0$, and $\cos(n\pi t/L)$ for $n\ge1$, with eigenvalue $n^{2}\pi^{2}/L^{2}$. The heat
+flow for a time $s$ multiplies the $n$-th mode by $e^{-sn^{2}\pi^{2}/L^{2}}$, and it does not
+change the constant at all.
+
+A sequence model that must carry part of its content forward without loss needs a transport
+operator of this kind, with a distinguished, undamped mode. That is a direction which the
+dynamics neither rotates away nor damps. This paper builds one. The operator is self-adjoint, so
+``does not decay'' is an exact statement about its spectrum: the mode has eigenvalue zero.
+
+In place of the rod we have an interval of recencies. The recency $y$ runs from $1$ to $e^{L}$, and
+the newest content has the largest $y$. So $L$ is the logarithm of the ratio of the largest recency
+to the smallest, and for a ratio of $100$ it is $4.605$. The companion papers divide $y$ by $e^{L}$, so
+there the newest content has $y=1$. States are functions of $y$, with the inner
+product $\int f\bar g\,y^{k-2}dy$. The measure $y^{k-2}dy$ is that of the Petersson inner product of
+modular forms of weight $k$, and we call the interval with this measure a \emph{Petersson interval}.
+It carries the weight-$k$ recency operator $\Lop_{k}f=-y^{2-k}(y^{k}f')'$, which sends the constant
+function $f\equiv1$ to zero.
+
+For $k=1$ this is the rod again, with $t=\log y$. For other weights the measure in the variable $t$
+is $e^{2\alpha t}dt$, where $\alpha=(k-1)/2$. If we also multiply every function by $e^{\alpha t}$,
+the measure becomes $dt$. This explicit map is the Liouville unitary. It conjugates $\Lop_{k}$ to
+the Schr\"odinger Hamiltonian $H_{\alpha}=-\partial_{t}^{2}+\alpha^{2}$, and it turns the constant
+function $f\equiv1$ into $e^{\alpha t}$.
+
+Whether there is an undamped mode now depends on the conditions at the ends. Take $k=\tfrac32$, so
+that $\alpha=\tfrac14$. With $u'=0$ at both ends, the lowest eigenvalue of $H_{\alpha}$ is
+$\tfrac1{16}$, so every mode is damped. With $u'=\tfrac14u$ at both ends, $e^{t/4}$ is a mode with
+eigenvalue $0$. In general we take $u'=\beta u$ at both ends, where the number $\beta$ is called the
+Robin parameter, and we choose $\beta=\alpha$. In the variable $y$ this is again the condition
+$f'=0$ of insulated ends. This single parameter pins a mode of energy zero, the constant function in
+its Liouville form $e^{\alpha t}$, below a purely oscillatory tower
+$\lambda_{n}=\alpha^{2}+n^{2}\pi^{2}/L^{2}$, $n\ge1$ (\Cref{prop:spectrum}). Which self-adjoint
+extension to take, and which mode it protects, we read off a \emph{boundary triplet}, which turns a
+boundary condition into a matrix (\Cref{blem:triplet}).
+
+The \emph{shadow} comes from the functional calculus of this operator. A function $F$ of the
+operator multiplies the $n$-th mode by $F(\lambda_{n})$, and for the shadow $F$ is $1$ on the first
+$r$ eigenvalues and $0$ on the others. So it is the spectral projection $\Sh_{r}=\sum_{n<r}\sP_{n}$,
+where $\sP_{n}$ projects onto the $n$-th mode. It is meant to carry a session's boundary data
+forward. How to make this transfer precise is open problem (R3). By the transport we mean this operator with its
+flow $e^{-sH_{\alpha}}$ and its shadow.
+
+Throughout, \emph{shadow} denotes the operator $\Sh_{r}$. The Bruinier--Funke shadow
+$\xi_{k}(f)=g$ of the dictionary (\Cref{sec:dictionary}) is a different map on a different
+space, and we use the word for it only where the dictionary is explicitly in view.
+
+We call the protected mode the \emph{recency-invariant mode}. It is the ground state of $\Lop_{k}$,
+and the word ``identity'' in the title and in the superscript of $H_{\alpha}^{\id}$ refers to it. It
+is constant in $y$, so it does not favour early or late content: what is protected is the component
+of a state along this one profile. It must not be confused with what the companion series calls
+identity. That is the top eigenvector $\psi_{0}$ of the series' transport operator, convolution by
+$(2\cosh(u/2))^{-k}$ on the same interval. The two vectors are close on short intervals and drift
+apart on long ones: at $k=\tfrac32$ their overlap is $0.935$ for $L=4.605$ and $0.692$ for $L=12$.
+
+Two further facts make the transport usable. First, the values of a state lie in a space called the
+carrier, which is graded by $(\mathbb{Z}/2)^{3}$: each part of it has a charge of three bits. The
+transport commutes with this grading, so it moves states without mixing the bit charges
+(\Cref{sec:grading}). Second, its spectral data fit a dictionary (\Cref{sec:dictionary}). It relates
+the construction to the harmonic-Maass / $\mathrm{Mp}_{2}$ register, that is, to harmonic Maass
+forms and the metaplectic group $\mathrm{Mp}_{2}$, and to the exceptional finite symbol studied in
+the companion paper~\cite{companionF4}.
+
+What the carrier is, and what exceptional structure belongs to it, are the subject of that
+companion. Here the carrier enters only as a graded fibre $E$. We build the transport over it
+and protect the recency-invariant mode. The value $k=\tfrac32$ is the weight of the
+$\mathrm{Mp}_{2}$ register that the dictionary refers to. The results of \Cref{sec:recency}
+hold for every real $k$.
+
+\section{Notation and conventions}
+\label{sec:notation}
+
+The carrier comes from the companion paper~\cite{companionF4}. Take the $3\times3$ Hermitian
+matrices over the octonions, with the product $x\circ y=\tfrac12(xy+yx)$. They form the Albert
+algebra $\Jalg$, of dimension $27$. The matrices of trace zero form its traceless Albert module
+$\Jzero=\Jalg^{\circ}$, of dimension $26$. The derivations of the Albert algebra form the Lie
+algebra $\ff=\Der(\Jalg)$, and $\Jzero$ is its representation $\rep{26}$. With the
+$(\mathbb{Z}/2)^{3}$ octonionic grading of \Cref{sec:grading}, $\Jzero$ is the graded fibre $E$
+over which the recency operator acts. The Hilbert spaces here are complex, so a real fibre such as
+$\Jzero$ stands for its complexification. Only that grading and the weight $k=\tfrac32$ are used
+here. If you do not know the Albert algebra, you can read \Cref{sec:recency} with
+$E=\mathbb{C}^{d}$.
+
+The word ``tier'' in front of a statement says how far the statement is proved.
+
+\subsection{Notation table and collision rule}
+
+Spectral theory and representation theory often use the same letters. So we keep one rule, the
+collision rule: the same symbol must never name a spectral object and a representation-theoretic
+object. For example, $\sP_{n}$ denotes the spectral projection onto the $n$-th mode, while $\Pi_{W}$
+denotes the projection onto a representation $W$. The recency parameter is $\alpha$ and is never
+written $a$, because $a,b,c$ are Albert vectors. The operators $\Dtar$ and $\Odom$ of the companion
+paper, $\Lop_{k}$, and $H_{\alpha}$ are distinct. The symbols are collected in \Cref{app:notation},
+and the collision rule is in force throughout.
+
+\begin{remark}[Two gauges]
+\label{rem:two-gauge}
+We write the recency operator in two ways, and wherever $\Lop_{k}$ appears we keep both. In the
+variable $y$ it has the automorphic form $\Lop_{k}=-y^{2-k}\partial_{y}(y^{k}\partial_{y})$. In the
+variable $t=\log y$ it has the Liouville--Schr\"odinger form
+$H_{\alpha}=-\partial_{t}^{2}+\alpha^{2}$. These are the two gauges, and the unitary of
+\Cref{def:liouville} takes one to the other. With $s=k/2$ the constant $\alpha^{2}$ is
+$\tfrac14-s(1-s)$. This is the series' Roelcke--Bridge identity
+$\tfrac{k(2-k)}{4}+\tfrac{(k-1)^{2}}{4}=\tfrac14$, and at $k=\tfrac32$ it reads
+$\tfrac{3}{16}+\tfrac{1}{16}=\tfrac14$.
+\end{remark}
+
+\section{The recency operator and its boundary triplet}
+\label{sec:recency}
+
+This section is analysis on an interval, and it is independent of the algebra in the companion
+paper~\cite{companionF4}. That paper supplies only the fibre $E$, which is its traceless Albert
+module $\Jzero$, or $\Jalg$. We find the self-adjoint dynamics on the recency interval that
+protects the recency-invariant mode, and then its shadow.
+
+First we change the variable to $t=\log y$. The factor $e^{\alpha t}$ in the next definition turns
+the measure $y^{k-2}dy$ into $dt$.
+
+\begin{definition}[Liouville unitary]
+\label{def:liouville}
+On $\Hilb^{k}_{\mathrm{Pet}}=L^{2}((1,e^{L}),y^{k-2}dy)$ define $U_{k}f(t)=
+e^{\alpha t}f(e^{t})$, $\alpha=(k-1)/2$.
+\end{definition}
+
+\begin{lemma}[Conjugation to the Schr\"odinger gauge]\label{lem:conj}
+$U_{k}$ is unitary and $U_{k}\Lop_{k}U_{k}^{-1}=H_{\alpha}=-d^{2}/dt^{2}
++\alpha^{2}$; at $k=\tfrac32$, $H_{1/4}=-d^{2}/dt^{2}+\tfrac1{16}$. The recency-invariant
+mode $f\equiv1$ maps to $u_{0}(t)=e^{\alpha t}$, with $H_{\alpha}u_{0}=0$.
+\end{lemma}
+
+\begin{proof}
+With $y=e^{t}$ we have $y^{k-2}dy=e^{(k-1)t}dt$, and $e^{(k-1)t}=e^{2\alpha t}$. So $\int f\bar
+g\,y^{k-2}dy=\int (U_{k}f)\overline{(U_{k}g)}\,dt$, and $U_{k}$ is unitary with inverse
+$U_{k}^{-1}u(y)=y^{-\alpha}u(\log y)$. Since $y\partial_{y}=\partial_{t}$, we get
+$\Lop_{k}f=-\partial_{t}^{2}f-(k-1)\partial_{t}f$. Now write $f=e^{-\alpha t}u$. Because
+$2\alpha=k-1$, the terms with $\partial_{t}u$ cancel, and in their place the gauge factor leaves the
+term $\alpha^{2}u$. Finally $H_{\alpha}e^{\alpha t}=(-\alpha^{2}+\alpha^{2})e^{\alpha t}=0$.
+\end{proof}
+
+So far $H_{\alpha}$ is only a formula. It becomes a self-adjoint operator when we fix conditions
+at $0$ and $L$. To see which ones are allowed, integrate $\inner{-u''}{v}$ by parts twice. This
+gives $\inner{u}{-v''}$ plus terms with the values and the derivatives of $u$ and $v$ at the two
+ends. A boundary triplet collects these terms. It is a space $\Krein$ of boundary values with two
+maps into it. Here $\Gamma_{0}u$ holds the values of $u$ at the ends, and $\Gamma_{1}u$ holds the
+derivatives, with a minus sign at $L$. The operator $S_{\max}$ has no boundary condition at all.
+
+\begin{boxedlemma}{Boundary triplet for $S_{\max}$}{triplet}
+\tiernote{proved} On $\Hilb=L^{2}(0,L)$ let $S_{\max}u=-u''+\alpha^{2}u$,
+$\Dom=H^{2}(0,L)$. With $\Krein=\mathbb{C}^{2}$,
+$\Gamma_{0}u=(u(0),u(L))$, $\Gamma_{1}u=(u'(0),-u'(L))$, the triple
+$(\Krein,\Gamma_{0},\Gamma_{1})$ is a boundary triplet: $\inner{S_{\max}u}{v}
+-\inner{u}{S_{\max}v}=\inner{\Gamma_{1}u}{\Gamma_{0}v}-\inner{\Gamma_{0}u}
+{\Gamma_{1}v}$, and $(\Gamma_{0},\Gamma_{1})$ is onto $\mathbb{C}^{4}$.
+\end{boxedlemma}
+
+\begin{proof}
+Integrate by parts twice. The terms $\alpha^{2}u\bar v$ cancel, and the boundary terms are
+$u'(0)\overline{v(0)}-u'(L)\overline{v(L)}-u(0)\overline{v'(0)}
++u(L)\overline{v'(L)}=\inner{\Gamma_{1}u}{\Gamma_{0}v}-\inner{\Gamma_{0}u} {\Gamma_{1}v}$. The map
+$(\Gamma_{0},\Gamma_{1})$ is onto because of the two-point $H^{2}$ trace surjectivity: a function in
+$H^{2}(0,L)$ can have any values and any derivatives at the two ends. The minus sign in $\Gamma_{1}$
+is the outward normal at $t=L$. Dropping it flips the Robin sign at that end.
+\end{proof}
+
+Now a matrix $B$ gives a boundary condition, $\Gamma_{1}u=B\Gamma_{0}u$. Let $B$ be self-adjoint,
+and let $u$ and $v$ both satisfy the condition. Then the right side of the identity in
+\Cref{blem:triplet} is $\inner{B\Gamma_{0}u}{\Gamma_{0}v}-\inner{\Gamma_{0}u}{B\Gamma_{0}v}=0$. So
+no boundary terms are left, and the operator with this condition is symmetric. It is even
+self-adjoint: the condition puts only two equations on the four boundary values, so the domain is as
+large as it can be for a symmetric operator. We call it the extension $H_{B}$. For example, $B=0$ is
+the Neumann condition $u'(0)=u'(L)=0$. The condition $u'=\beta u$ at both ends is
+$B_{\beta}=\diag(\beta,-\beta)$, where the minus sign is that of $\Gamma_{1}$. We write $H_{\beta}$
+for its extension.
+
+One mode of $H_{\beta}$ is easy to find. The derivative of $e^{\beta t}$ is $\beta e^{\beta t}$,
+so this function satisfies the condition at both ends. Its eigenvalue is
+$\alpha^{2}-\beta^{2}$. For $\beta=\alpha$ this is zero. The condition then says that the ends are
+insulated in the variable $y$: if $u=U_{k}f$, then $u'-\alpha u=e^{(\alpha+1)t}f'(e^{t})$, so
+$u'=\alpha u$ means $f'=0$. The proposition says that all other modes oscillate, and that their
+eigenvalues do not depend on $\beta$.
+
+\begin{proposition}{The protecting parameter and the spectrum}{spectrum}
+\tiernote{proved} Let $\beta\in\mathbb{R}$. For the Robin extension $H_{\beta}$, given by
+$\Gamma_{1}u=B_{\beta}\Gamma_{0}u$ with $B_{\beta}=\diag(\beta,-\beta)$, that is
+$u'(0)=\beta u(0)$ and $u'(L)=\beta u(L)$, the spectrum is $\lambda_{0}=\alpha^{2}-\beta^{2}$
+and $\lambda_{n}=\alpha^{2}+n^{2}\pi^{2}/L^{2}$ ($n\ge1$), with modes
+$u_{n}=\cos(n\pi t/L)+(\beta L/n\pi)\sin(n\pi t/L)$ and $u_{0}=e^{\beta t}$. The
+recency-invariant mode $e^{\alpha t}$ lies in $\Dom(H_{\beta})$ iff $\beta=\alpha$, and then
+$\lambda_{0}=0$; at $k=\tfrac32$, $\beta=\alpha=\tfrac14$ gives $\lambda_{0}=0$,
+while $\beta=0$ gives $\lambda_{0}=\tfrac1{16}$.
+\end{proposition}
+
+\begin{proof}
+The matrix satisfies $B_{\beta}=B_{\beta}^{*}$, and this gives self-adjointness. For
+$\lambda=\alpha^{2}+\mu^{2}$ with $\mu\neq0$ the solutions are $u=A\cos\mu t+B\sin\mu t$. The
+condition at $0$ gives $\mu B=\beta A$, so $A\neq0$, since otherwise $u=0$. Put this into the
+condition at $L$. The terms with $\cos\mu L$ cancel, and after division by $A/\mu$ we get
+$-(\mu^{2}+\beta^{2})\sin\mu L=0$. So either $\mu=n\pi/L$ with $n\ge1$ or $\mu=\pm i\beta$. For
+$\mu=0$ the solutions are $A+Bt$, and such a function meets both conditions only if $\beta=0$, when
+it is the constant. What remains is $\mu=\pm i\beta$, or $\mu=\beta=0$, and in both cases the mode
+is $e^{\beta t}$. It solves $-u''+\alpha^{2}u=(\alpha^{2}-\beta^{2})u$ and meets both Robin
+conditions. Finally, if $e^{\alpha t}$ is in the domain, then $\beta=\alpha$, and then
+$\lambda_{0}=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[y=0.85cm,x=1cm]
+\draw[->] (0,-0.4) -- (0,5.4) node[above]{$\lambda$};
+\draw[very thick] (0.4,0) -- (4.4,0);
+\node[right] at (4.6,0) {$\lambda_{0}=0$\quad($e^{\alpha t}$, protected)};
+\foreach \n/\h in {1/1.5,2/3.0,3/4.5}{
+  \draw (0.4,\h) -- (4.4,\h);
+  \node[right] at (4.6,\h) {$\lambda_{\n}$};
+}
+\node at (2.4,5.05) {$\vdots$};
+\end{tikzpicture}
+\caption{The recency spectrum at the protecting Robin parameter
+$\beta=\alpha$. The ground mode is pinned at $\lambda_{0}=0$ and has the profile
+$e^{\alpha t}$. The oscillatory tower $\lambda_{n}=\alpha^{2}+n^{2}\pi^{2}/L^{2}$
+rises above it. The heights are not to scale.}
+\label{fig:ladder}
+\end{figure}
+
+\Cref{fig:ladder} shows the eigenvalues for $\beta=\alpha$. The line at the bottom is the
+protected mode, and the lines above it are the tower. For $k=\tfrac32$ and $L=4.605$ the first
+three lines of the tower are at $0.528$, $1.924$ and $4.251$. If we change $\beta$, only the bottom line
+moves, to $\alpha^{2}-\beta^{2}$. For $\beta=-\alpha$ it is at zero too, but the mode is
+then $e^{-\alpha t}$. In the variable $y$ this is the function $f=y^{1-k}$, which is not constant unless
+$k=1$.
+
+In \Cref{sec:grading} we need other boundary matrices $B$, for which we have no list of modes. We
+compare $H_{B}$ with the Dirichlet operator $H_{D}$, which has the condition $u(0)=u(L)=0$. Fix a
+number $z$ and solve $(H_{\alpha}-z)u=0$ with given end values $h=(h_{0},h_{L})$. The solution is
+$\gamma(z)h$, and $\gamma$ is called the $\gamma$-field. Applying $\Gamma_{1}$ to it gives $M(z)h$,
+and the matrix $M(z)$ is called the Weyl function. The solution satisfies the condition of $H_{B}$
+if $M(z)h=Bh$. So outside the spectrum of $H_{D}$, where $\gamma(z)$ exists, $z$ is an eigenvalue
+exactly when the determinant of $B-M(z)$ is zero. The lemma also writes the resolvent of $H_{B}$ as
+the resolvent of $H_{D}$ plus a correction that contains $(B-M(z))^{-1}$.
+
+\begin{lemma}[Weyl function and Krein resolvent]\label{lem:weyl}
+With $H_{D}$ Dirichlet and $\rho(z)=\sqrt{\alpha^{2}-z}$,
+\[
+  \gamma(z)h=h_{0}\frac{\sinh\rho(L-t)}{\sinh\rho L}
+  +h_{L}\frac{\sinh\rho t}{\sinh\rho L},
+  \qquad
+  M(z)=\frac{\rho}{\sinh\rho L}
+  \begin{pmatrix}-\cosh\rho L&1\\1&-\cosh\rho L\end{pmatrix},
+\]
+with limits taken at $z=\alpha^{2}$, and
+$(H_{B}-z)^{-1}=(H_{D}-z)^{-1}+\gamma(z)(B-M(z))^{-1}\gamma(\bar z)^{*}$ for $z$ outside
+the spectra of $H_{D}$ and $H_{B}$. A point $z$ outside the Dirichlet spectrum $\{\alpha^{2}+n^{2}\pi^{2}/L^{2}:n\ge1\}$ is an
+eigenvalue of $H_{B}$ iff $\det(B-M(z))=0$. For $B=B_{\beta}$ the determinant is
+$\rho(z)^{2}-\beta^{2}=\lambda_{0}-z$: it detects the protected mode alone, and the
+tower $\lambda_{n}$, $n\ge1$, of \Cref{prop:spectrum} coincides with the Dirichlet
+spectrum, where $M$ has its poles.
+\end{lemma}
+
+\begin{proof}
+The function $\gamma(z)h$ solves $(H_{\alpha}-z)u=0$ with the prescribed endpoint values. Applying
+$\Gamma_{1}$ gives $M(z)$, and the off-diagonal sign matches the outward normal. At $z=\alpha^{2}$
+the solution is linear in $t$, and
+$M(z)=L^{-1}\bigl(\begin{smallmatrix}-1&1\\1&-1\end{smallmatrix}\bigr)$. The resolvent identity is
+the Krein formula for the triplet with reference $H_{D}$ \cite{DerkachMalamud,BehrndtHassideSnoo}.
+It also gives the eigenvalue criterion off the spectrum of $H_{D}$. For $B_{\beta}$, writing
+$\rho=\rho(z)$,
+\[
+  \det(B_{\beta}-M(z))=(\rho\coth\rho L+\beta)(\rho\coth\rho L-\beta)
+  -\frac{\rho^{2}}{\sinh^{2}\rho L}=\rho^{2}-\beta^{2}.\qedhere
+\]
+\end{proof}
+
+Now let the functions take values in the fibre $E$. The operator acts on $t$ only, so every mode
+comes with a copy of $E$. We write $\phi_{n}$ for the mode $u_{n}$ of \Cref{prop:spectrum} at
+$\beta=\alpha$, scaled to norm $1$ (\Cref{app:normalization}). The coefficient $c_{n}(g)$ of a state
+$g$ on this mode is an element of $E$. For example, the shadow with $r=1$ is
+$\Sh_{1}g=\phi_{0}c_{0}(g)$: it keeps the recency-invariant component of $g$ and drops the rest. The
+vector at the recent end is the value of the shadow at $t=L$, where $y$ is largest.
+
+\begin{theorem}{Shadow projection as functional calculus}{shadow}
+\tiernote{proved} On $L^{2}(0,L;E)$ the operator $H_{\alpha,E}^{\id}=H_{\alpha}
+\otimes I_{E}$ with domain $\{u'(0)=\alpha u(0),\,u'(L)=\alpha u(L)\}$ is
+self-adjoint with compact resolvent and $H_{\alpha,E}^{\id}=\sum_{n\ge0}
+\lambda_{n}\sP_{n}$, $\sP_{n}$ projecting onto $\phi_{n}\otimes E$. For $g\in
+L^{2}(0,L;E)$, $F(H_{\alpha,E}^{\id})g=\sum_{n}F(\lambda_{n})\phi_{n}c_{n}(g)$ with
+$c_{n}(g)=\int_{0}^{L}\phi_{n}g\,dt$. The rank-$r$ shadow, $r\ge1$, is
+$\Sh_{r}=\sum_{n<r}\sP_{n}=\mathbf 1_{[0,\Lambda_{r})}(H_{\alpha,E}^{\id})$ for any
+$\Lambda_{r}\in(\lambda_{r-1},\lambda_{r}]$, with the vector $\operatorname{sh}_{r}^{L}(g)=\sum_{n<r}\phi_{n}(L)c_{n}(g)$ at the recent end.
+\end{theorem}
+
+\begin{proof}
+\Cref{prop:spectrum}, tensored with $I_{E}$, gives self-adjointness and discreteness. The
+resolvent is compact by Rellich--Kondrachov, $H^{1}(0,L)\hookrightarrow L^{2}(0,L)$. The
+$\phi_{n}$ are orthogonal, because they belong to distinct eigenvalues, and they are normalized in
+\Cref{app:normalization}. So $\{\phi_{n}\otimes e_{j}\}$, with $e_{j}$ an orthonormal basis of $E$,
+is an eigenbasis. The spectral theorem yields the functional calculus, and $\Sh_{r}$ is the bounded
+Borel cutoff. The $\phi_{n}$ are smooth, so boundary evaluation is well defined.
+\end{proof}
+
+\begin{remark}[Petersson gauge]
+Pull back by $U_{k}$, and let $g_{y}=U_{k}^{-1}g$ be the state $g$ in the variable $y$. Then
+$c_{n}(g)=\inner{g_{y}}{\psi_{n}}_{\Hilb^{k}_{\mathrm{Pet}}}$ with
+$\psi_{n}(y)=y^{-\alpha}\phi_{n}(\log y)$. The measure must match the gauge: $dt$ goes with $g$, and
+$y^{k-2}dy$ goes with $g_{y}$.
+\end{remark}
+
+\begin{remark}[What is attenuated and what is not]\label{rem:attenuation}
+Let a state run under the flow $e^{-sH_{\alpha,E}^{\id}}$, $s\ge0$. Its component in $\sP_{n}$ is
+multiplied by $e^{-s\lambda_{n}}$. Only $\sP_{0}$ is unattenuated, and every other component decays
+at least as fast as $e^{-s(\alpha^{2}+\pi^{2}/L^{2})}$. At $k=\tfrac32$ and $L=4.605$ this rate is
+$0.528$, so after $s=5$ at most $7.2\%$ of any other component is left.
+
+The range of $\sP_{0}$ is $e^{\alpha t}\otimes E$, of dimension $\dim E$. So the protection singles
+out the constant profile in $y$, and it treats all directions of the fibre $E$ alike. The projection
+$\Sh_{r}$ attenuates nothing in the modes $n<r$ and removes the rest.
+\end{remark}
+
+\section{$(\mathbb{Z}/2)^{3}$ grading-compatibility}
+\label{sec:grading}
+
+So far the fibre $E$ was only carried along. Now we split it into parts with different charges, and
+ask whether the transport keeps the parts separate.
+
+The smallest example is $E=\mathbb{C}^{2}$, with charge $0$ on the first component and charge $1$ on
+the second. Between the ends, $H_{\alpha}$ acts on each component separately, so the two can only
+meet at the ends. With the condition $u'=\alpha u$ for both they never meet. Now change the
+condition at $t=0$ to $u_{1}'=\alpha u_{1}+cu_{2}$ and $u_{2}'=\alpha u_{2}+cu_{1}$, with a real
+number $c\neq0$. The operator is still self-adjoint, but a state that starts in the first component
+gets a part in the second: the charge leaks.
+
+We can see this in the boundary matrix $B$. There are two ends and two components, so $B$ is a $4\times4$
+matrix. Its commutator with the projection onto the first component has the two entries $c$ and $-c$ and
+is zero elsewhere. This is the leakage commutator. In general $B$ acts on $\mathbb{C}^{2}\otimes E$, where
+$\mathbb{C}^{2}$ stands for the two ends, and the charge is kept if and only if $B$ commutes with the
+projections onto the parts. \Cref{lem:weyl} holds for this $B$ too, and we then call it ``tensored''. In it
+$\gamma(z)$ and $M(z)$ act in the same way on all of $E$, so only $B$ can mix the parts.
+
+In the Albert algebra there are eight parts. The octonions have eight basis units $e_{g}$, and we can
+label them by three bits, $g\in(\mathbb{Z}/2)^{3}$, so that $e_{g}e_{h}=\pm e_{g\oplus h}$. Here
+$\oplus$ adds the bits without a carry. Let $J_{g}$ be the matrices in $\Jalg$ whose entries are all
+real multiples of $e_{g}$. For $g=0$ these are the real symmetric matrices, a space of
+dimension $6$. For each of the other seven $g$ they are $e_{g}$ times the real antisymmetric matrices,
+a space of dimension $3$. Together this is $27=6+7\cdot3$.
+
+\begin{proposition}{Charge leakage: which boundary extensions preserve the grading}{grading}
+\tiernote{proved} Let $G=(\mathbb{Z}/2)^{3}$ be the octonionic grading group (a
+\emph{bit charge}, not an $F_{4}$-charge) and grade $\Jalg=\bigoplus_{g}J_{g}$,
+$J_{g}\circ J_{h}\subseteq J_{g\oplus h}$ ($27=6+7\cdot3$), with projectors $\Qg_{g}$
+and $\mathcal{Q}_{g}=I_{L^{2}}\otimes\Qg_{g}$. A self-adjoint boundary matrix $B$ on
+$\mathbb{C}^{2}\otimes\Jalg$ preserves the bit charge --- $[\,\cdot\,,\mathcal{Q}_{g}]
+=0$ on the resulting extension --- \emph{if and only if} $[B,I\otimes\Qg_{g}]=0$ for
+every $g$. When it fails, the obstruction is the leakage commutator
+$[B,I\otimes\Qg_{g}]$, which survives the Krein resolvent (\Cref{lem:weyl},
+tensored): $\gamma$ and $M$ are charge-scalar, so all mixing sits in
+$(B-M(z))^{-1}$. The protecting boundary $B_{\alpha}\otimes I$ is
+fibre-scalar, hence lies in this charge-preserving family; consequently
+$[H_{\alpha,\Jalg}^{\id},\mathcal{Q}_{g}]=0$ and $[\Sh_{r},\mathcal{Q}_{g}]=0$.
+Almost every other extension $H_{B}$ leaks.
+\end{proposition}
+
+\begin{proof}
+Between the ends, $H_{\alpha}$ acts on $t$ and $\Qg_{g}$ on $\Jalg$, so the bulk operators commute. The
+extension $H_{B}$ is fixed by its boundary matrix $B$, and the boundary condition couples the two tensor
+factors only through $B$. So the extension commutes with $\mathcal{Q}_{g}$ if and only if
+$[B,I\otimes\Qg_{g}]=0$. For $B=B_{\alpha}\otimes I$, which is scalar on $\Jalg$, this holds. The domain
+is then charge-invariant, and the commutation propagates through the functional calculus to
+$\Sh_{r}$.
+
+For general $B$ we use the Krein formula (\Cref{lem:weyl}, tensored). In it $\gamma$ and $M$ are
+charge-scalar, so all mixing is in $(B-M(z))^{-1}$. This matrix commutes with every $I\otimes\Qg_{g}$
+exactly when $B$ does, because $M(z)$ always does. The commuting $B$ form a proper linear subspace of
+the self-adjoint matrices, hence a null set.
+\end{proof}
+
+The grading also controls products. If $u$ has charge $001$ and $v$ has charge $010$, then $u\circ v$
+has charge $011$. The Albert algebra also has a cubic norm, the analogue of the determinant. Its
+polarization $d(x,y,z)$ is the symmetric trilinear form that gives back the norm for $x=y=z$. On the
+charges $001$, $010$, $011$ it can be nonzero, because they add up to $000$. On $001$, $010$, $100$ it
+is always zero.
+
+\begin{corollary}[Selection rule]\label{cor:selection}
+$\deg(u\circ v)=\deg u\oplus\deg v$, and the cubic polarization satisfies
+$d(J_{g},J_{h},J_{\ell})\neq0$ only if $g\oplus h\oplus\ell=0$; the rule survives
+transport since $\Sh_{r}$ commutes with each $\mathcal{Q}_{g}$.
+\end{corollary}
+
+\begin{proof}
+If $u(t)\in J_{g}$ and $v(t)\in J_{h}$ at every point $t$, then $u\circ v\in J_{g\oplus h}$. The value
+of $d$ is a scalar, so it has degree $0$, and multiplication conserves total degree. So
+$d(J_{g},J_{h},J_{\ell})\neq0$ forces $g\oplus h\oplus\ell=0$. By \Cref{prop:grading} the transport
+does not mix the charges.
+\end{proof}
+
+\begin{remark}[Bridge to the carrier]
+The grading group $G$ and $\ff=\Der(\Jalg)$ act on the same $\Jalg$. The carrier $\rep{26}$ is
+$\bigoplus_{g}J_{g}^{\circ}$, and the cubic of \Cref{cor:selection} is the $F_{4}$-invariant cubic
+norm. Its weight-three primary, a field of a vertex algebra, is the exceptional field of the
+companion paper~\cite{companionF4}. Recency transport moves carrier states without mixing the
+$(\mathbb{Z}/2)^{3}$ \emph{bit charge} (the grading charge).
+
+This grading is a choice. It is an octonionic grading compatible with the product, but it is
+\emph{not} an $F_{4}$-charge decomposition: $\rep{26}$ is $F_{4}$-irreducible, so $F_{4}$ does not keep
+the parts $J_{g}^{\circ}$ apart. So we say bit charge, not $F_{4}$ charge.
+\end{remark}
+
+The same argument works for other splittings of a fibre. The companion paper has a second space,
+$\ff\otimes V$ with $V=\Jzero$. Under $F_{4}$ it splits into three irreducible parts, the channels, of
+dimensions $26$, $273$ and $1053$. The obstruction $\Ob$ of that paper is a map into this space, and
+its image is the sum of the two larger channels.
+
+\begin{corollary}[The exceptional channels under transport]\label{cor:channels}
+\tiernote{proved; the preservation is automatic, the characterization is the content}
+Run the same construction on the bundle with fibre $\ff\otimes V$ --- the target of
+the companion obstruction $\Ob$ \cite{companionF4} --- decomposed into $F_{4}$
+channels $\rep{26}\oplus\rep{273}\oplus\rep{1053}$ with projectors $\Pi_{R}$. A
+self-adjoint boundary $B$ on $\mathbb{C}^{2}\otimes(\ff\otimes V)$ preserves the
+channels iff $[B,I\otimes\Pi_{R}]=0$ for each $R$. The protecting boundary is
+fibre-scalar, so the transport preserves every channel, and in particular fixes
+$\im\Ob=\rep{273}\oplus\rep{1053}$ as a transport-invariant subspace. The content is
+the characterization, not the preservation: a channel-mixing $B$ leaks across
+$\rep{273}\oplus\rep{1053}$, with the leakage commutator $[B,I\otimes\Pi_{R}]$ as the
+measure. Such a $B$ cannot be $F_{4}$-invariant: every self-adjoint boundary that
+commutes with $F_{4}$ has the form $\sum_{R}B_{R}\otimes\Pi_{R}$ with self-adjoint
+$2\times2$ matrices $B_{R}$, and preserves all three channels.
+\end{corollary}
+
+\begin{proof}
+The first statements are \Cref{prop:grading} with $\Pi_{R}$ in place of $\Qg_{g}$. For the last one we
+use that $\ff\otimes V$ is multiplicity-free: no two channels are isomorphic. So by Schur's lemma its
+$F_{4}$-commutant, the algebra of the operators that commute with $F_{4}$, is spanned by the
+$\Pi_{R}$. The commutant of $I\otimes F_{4}$ on $\mathbb{C}^{2}\otimes(\ff\otimes V)$ is then
+$\bigoplus_{R}\End(\mathbb{C}^{2})\otimes\Pi_{R}$.
+\end{proof}
+
+The channels here are subspaces of the fibre. They say nothing about the weight-four primaries of
+the companion, which are fields of its vertex algebra. There the cyclic identity makes the products
+$A_{(0)}X$ vanish on $\rep{273}\oplus\rep{1053}$ modulo $L_{-1}$-descendants
+\cite[Theorem~7.3]{companionF4}.
+
+\section{A differential-Galois dictionary}
+\label{sec:dictionary}
+
+This section compares the construction with two other subjects, which we call registers. One is the
+Albert algebra with its group $F_{4}$, from the companion paper. The other is the theory of harmonic
+Maass forms, with the group $\mathrm{Mp}_{2}$. The registers are linked by the Bruinier--Funke
+operator $\xi_{k}$, which sends a harmonic Maass form $f$ of weight $k$ to its shadow $g$, a form of
+weight $2-k$. One entry of the dictionary, the limit symbol, is a theorem. The rest is analogy, and is
+stated as such.
+
+The limit symbol is the function $|\Gamma(\tfrac k2+i\xi)|^{2}$, up to a constant. It appears when the
+interval grows to the whole line. Which spectral object has this limit needs care. The eigenvalues
+alone do not. In the variable $\xi$ with $\lambda=\alpha^{2}+\xi^{2}$ the tower of
+\Cref{prop:spectrum} is $\xi_{n}=n\pi/L$. For $L=10$ these numbers are $0.314$ apart, and for $L=100$
+they are $0.0314$ apart. They are evenly spaced, with constant density $L/\pi$ for every $L$, and no
+Gamma function appears.
+
+The Gamma function appears when we take one vector and ask how much of it lies in each mode. This is
+the spectral measure of the vector: it puts the mass $|c_{n}|^{2}$ at $\lambda_{n}$, where $c_{n}$ is
+the coefficient on the $n$-th mode. The vector is the lowest-weight vector $y^{k/2}e^{-y}$ of the
+weight-$k$ register. The name comes from representation theory, and we need only this formula.
+In the variable $t=\log y$ it is
+\[
+  w_{k}(t)=e^{kt/2}e^{-e^{t}},\qquad k>0,\qquad
+  \norm{w_{k}}^{2}_{L^{2}(\mathbb{R})}=\int_{0}^{\infty}y^{k}e^{-2y}\,\frac{dy}{y}
+  =2^{-k}\Gamma(k).
+\]
+
+On the whole line the Fourier transform turns $-\partial_{t}^{2}+\alpha^{2}$ into multiplication by
+$\alpha^{2}+\xi^{2}$ and $w_{k}$ into $\Gamma(\tfrac k2+i\xi)$. So there the spectral measure of $w_{k}$
+is $|\Gamma(\tfrac k2+i\xi)|^{2}d\xi$, up to a constant. The theorem says that the spectral measures on
+long intervals converge to it.
+
+\begin{theorem}{Limit symbol}{limit-symbol}
+\tiernote{proved} Let $k>0$ and, for $L_{1},L_{2}>0$, let $H_{(L_{1},L_{2})}$ be
+$-\partial_{t}^{2}+\alpha^{2}$ on $L^{2}(-L_{1},L_{2})$ with $u'=\alpha u$ at both ends.
+As $L_{1},L_{2}\to\infty$, for every bounded continuous $F$ on $[0,\infty)$,
+\[
+  \inner{F(H_{(L_{1},L_{2})})\,w_{k}}{w_{k}}\ \longrightarrow\
+  \frac1{2\pi}\int_{-\infty}^{\infty}F(\alpha^{2}+\xi^{2})\,
+  \bigl|\Gamma(\tfrac k2+i\xi)\bigr|^{2}\,d\xi .
+\]
+So the spectral measure of the lowest-weight vector converges weakly to the measure with
+density $|\Gamma(\tfrac k2+i\xi)|^{2}/\Gamma(k)$ up to the constant
+$\Gamma(k)/2\pi$; at $k=\tfrac32$ the density is
+$|\Gamma(\tfrac34+i\xi)|^{2}/\Gamma(\tfrac32)$.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be $-\partial_{t}^{2}+\alpha^{2}$ on $L^{2}(\mathbb{R})$, essentially self-adjoint on
+$C_{c}^{\infty}(\mathbb{R})$. We first compare the resolvents. Fix $z\notin\mathbb{R}$, let $P$ be
+restriction to $I=(-L_{1},L_{2})$, and let $R_{I}=(H_{(L_{1},L_{2})}-z)^{-1}P$. If
+$v\in C_{c}^{\infty}(\mathbb{R})$ has support in $I$, it is zero near the ends, so it satisfies the
+boundary conditions, and $R_{I}(H-z)v=v$. The vectors $(H-z)v$ are dense in $L^{2}(\mathbb{R})$ and
+$\norm{R_{I}}\le|\operatorname{Im}z|^{-1}$. Hence $R_{I}w\to(H-z)^{-1}w$ for every
+$w\in L^{2}(\mathbb{R})$.
+
+The Stieltjes transform of the spectral measure $\mu$ of $Pw_{k}$ is
+$\int(\lambda-z)^{-1}d\mu(\lambda)=\inner{R_{I}w_{k}}{w_{k}}$. Therefore these transforms converge
+to the Stieltjes transform of the spectral measure of $w_{k}$ under $H$. The total masses
+$\norm{Pw_{k}}^{2}$ converge to $\norm{w_{k}}^{2}$. Together this is weak convergence. All measures
+live on $[0,\infty)$, since $\lambda_{0}=0$ is the lowest eigenvalue.
+
+It remains to find the limit. Under the Fourier transform $H$ becomes multiplication by
+$\alpha^{2}+\xi^{2}$, and
+\[
+  \int_{-\infty}^{\infty}w_{k}(t)e^{i\xi t}\,dt
+  =\int_{0}^{\infty}y^{k/2+i\xi}e^{-y}\,\frac{dy}{y}=\Gamma(\tfrac k2+i\xi).\qedhere
+\]
+\end{proof}
+
+Both ends have to recede. If the left end stays fixed, the limit is the spectral measure of a
+half-line problem, which is different.
+
+The protected mode carries none of the limit in \Cref{thm:limit-symbol}. That measure has no mass at
+$\lambda_{0}=0$, so the mode's share of $\norm{w_{k}}^{2}$ tends to zero. For $k=\tfrac32$ it is
+$13\%$ on the interval $(-5,5)$ and $1.1\%$ on $(-10,10)$. On each interval the mode is still
+undamped, but less and less of $w_{k}$ lies along it.
+
+The next table is an analogy between the two registers. It does not state an equality of categories. In
+it $\Lambda^{3}V$ is the third exterior power of $V$, and $S_{2-k}(\Gamma,\bar v)$ is the space of cusp
+forms of weight $2-k$ for a group $\Gamma$ with multiplier system $\bar v$.
+
+\begin{table}[h]
+\centering
+\caption{Correspondence between the two registers. Stated as analogy.}
+\renewcommand{\arraystretch}{1.3}\setlength{\arrayrulewidth}{0.4pt}\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{|p{0.455\textwidth}|p{0.455\textwidth}|}
+\hline
+\etchgridhead{ALBERT / $F_{4}$} & \etchgridhead{MODULAR / $\mathrm{Mp}_{2}$} \\ \hline
+$\Ob:\Lambda^{3}V\to\ff\otimes V$ & shadow $\xi_{k}(f)=g$ \\ \hline
+$\rep{273}\oplus\rep{1053}$ obstruction target & $S_{2-k}(\Gamma,\bar v)$ shadow sector \\ \hline
+cyclic identity, leaving at most the $\rep{26}$~\cite[Theorem~7.3]{companionF4} & differential-Galois / cohomological constraint \\ \hline
+further weight-three field in the $\rep{273}$~\cite[Proposition~7.4]{companionF4} & nonholomorphic completion \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{remark}[The dilation spectral density]
+Up to a constant factor, the function $|\Gamma(\tfrac k2+i\xi)|^{2}/\Gamma(k)$ of \Cref{thm:limit-symbol} is the
+\emph{dilation spectral density of the lowest-weight vector}: it describes one vector under the dilation group
+$y\mapsto e^{t}y$. It decays exponentially in $\xi$. It is not the Plancherel density of
+$\mathrm{SL}(2,\mathbb{R})$ or of its double cover, which grows; for that theory see
+\cite{Koornwinder1984}.
+
+Call $\tfrac k2$ in this function the offset. At $k=\tfrac32$ it is $\tfrac34=\alpha+\tfrac12$. So
+$\alpha=(k-1)/2=\tfrac14$ is one number in three roles: the recency parameter, the Liouville gauge
+constant, and (shifted) this offset.
+
+We read the density as an analogue, in spectral coordinates, of a known kind of rigidity. Take
+$E$-functions, which are power series of a certain arithmetic kind, that solve a system of linear
+differential equations. By a theorem of Beukers~\cite{Beukers2006}, which builds on
+Andr\'e~\cite{Andre2000}, every algebraic relation between their values at a nonzero algebraic point
+where the system has no singularity comes from a relation between the functions. The differential
+Galois group records the relations between the functions~\cite{vdPutSinger}. For a harmonic Maass form
+the corresponding record would be the period cocycle of its shadow~\cite{BruinierFunke,BringmannEtAl}.
+This reading is an analogy, and we do not use it.
+\end{remark}
+
+\begin{remark}[A gamma quotient and its shift recurrence]
+\tiernote{recurrence proved; continued-fraction convergence not claimed} Related to the density above
+is the gamma quotient
+\[
+  c\!\left(s,\tfrac32\right)=\frac{\Gamma(s+\tfrac14)\,\Gamma(s-\tfrac14)}{\Gamma(2s)}.
+\]
+At $s=\tfrac12+i\xi$ its numerator is $\Gamma(\tfrac34+i\xi)\,\Gamma(\tfrac14+i\xi)$, and the
+squared modulus of the first factor is the density up to $\Gamma(\tfrac32)$. The quotient is not the
+Harish-Chandra $c$-function at $K$-type $k$, which is $\pi2^{2-2s}\Gamma(2s-1)/\bigl(\Gamma(s+\tfrac
+k2)\Gamma(s-\tfrac k2)\bigr)$. Since $\Gamma(x+1)=x\Gamma(x)$, the quotient obeys the exact
+gamma-shift recurrence
+\[
+  \frac{c(s+1,\tfrac32)}{c(s,\tfrac32)}=\frac{s^{2}-\tfrac1{16}}{2s(2s+1)}.
+\]
+A Gauss continued fraction gives the ratio of two neighbouring hypergeometric values attached to $c$. It
+converges to $\tfrac74+i\xi$, and not to $c$ itself~\cite[Theorem~3.2]{companionNAK}.
+
+We do \emph{not} assert a Stieltjes or Knapp--Stein continued fraction for $c$ itself, nor pointwise
+convergence of convergents to the density. The convergents of the fraction for the density converge to
+its Stieltjes transform off the real axis, and on the real axis they have no finite
+limit~\cite[Theorems~2.3 and~5.1]{companionNAK}. The Whittaker weight of the same paper changes sign, so
+theorems for positive weights do not apply to it. The completions of the Voronoi and Appell--Lerch
+sums, which share the denominator $1/(1-zq^{n})$, are the subject of Section~6 of \emph{Two Apparatuses Stop Just
+Short}~\cite{companionTwo}.
+\end{remark}
+
+\section{Open problems}
+
+\begin{esenumerate}
+  \item[(R1)] Lift the dictionary (\Cref{sec:dictionary}) to a theorem. The limit symbol and its
+        normalization are \Cref{thm:limit-symbol}. What is missing is a map between the two columns
+        of the table.
+  \item[(R2)] The spaces used here are Hilbert spaces. If the fibre $E$ is given an indefinite
+        invariant form, $L^{2}(0,L;E)$ becomes a Krein space, in which a nonzero vector can have
+        negative or zero square. Which boundary matrices $B$ then still give a real spectrum with a
+        protected mode?
+  \item[(R3)] Make precise the transfer in which the shadow $\Sh_{r}$ carries the boundary data to the
+        next session, and its compatibility with the companion carrier's exceptional
+        symbol~\cite{companionF4}.
+\end{esenumerate}
+
+\clearpage
+\section*{The use of AI}
+
+Large language models were used in the work on this paper. In December 2026 Anthropic's Claude,
+through Claude Code, reviewed this paper and corrected what the review showed to be wrong. It
+also proved in Lean the statements that the README file in \texttt{lean/RecencyTransport}, in
+the repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved. On 25~December 2026, at my request, it rewrote the
+text to make it simpler to read. Responsibility for the content, and for any error that remains,
+is mine.
+
+\appendix
+\section{Notation}
+\label{app:notation}
+
+This table collects the symbols used throughout. The collision rule of \Cref{sec:notation} is in
+force.
+
+\begingroup
+\setlength{\arrayrulewidth}{0.4pt}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.32}\small
+\noindent\textbf{\etchgridhead{RECENCY / $\mathrm{Mp}_{2}$}}\par\smallskip
+\begin{tabular}{|p{0.16\textwidth}|p{0.32\textwidth}|p{0.42\textwidth}|}
+\hline
+\etchgridhead{SYMBOL} & \etchgridhead{MEANING} & \etchgridhead{CONVENTION / WARNING} \\ \hline
+$G,\,J_{g},\,\Qg_{g}$ & charge group, components, projectors & $G=(\mathbb{Z}/2)^{3}$ bit charge; use $\Qg_{g}$, not $P_{g}$. \\ \hline
+$k$ & modular / recency weight & framework $k=\tfrac32$. \\ \hline
+$\alpha$ & Liouville recency parameter & $\alpha=(k-1)/2=\tfrac14$; never $a$. \\ \hline
+$H_{\alpha}$ & recency Hamiltonian & $H_{\alpha}=-\partial_{t}^{2}+\alpha^{2}$. \\ \hline
+$\Gamma_{0},\Gamma_{1}$ & boundary triplet maps & keep the $-$ sign in $\Gamma_{1}$. \\ \hline
+$B_{\beta}$ & Robin matrix & $\diag(\beta,-\beta)$; protection $\beta=\alpha$. \\ \hline
+$\gamma(z),\,M(z)$ & $\gamma$-field, Weyl function & $M$ not a moment. \\ \hline
+$\sP_{n},\,\Sh_{r}$ & spectral projection, shadow & $\Sh_{r}=\sum_{n<r}\sP_{n}$. \\ \hline
+$\xi_{k}$ & Bruinier--Funke operator & not the spectral $\xi$. \\ \hline
+$\xi$ & dilation frequency & in $|\Gamma(\tfrac34+i\xi)|^{2}/\Gamma(\tfrac32)$. \\ \hline
+\end{tabular}
+\endgroup
+
+\section{Eigenfunction normalization}
+\label{app:normalization}
+
+At $\beta=\alpha$ write $\phi_{0}=C_{0}e^{\alpha t}$ and $\phi_{n}=C_{n}u_{n}$ for $n\ge1$. We
+choose the constants so that these functions have norm $1$. The cross term $\int_{0}^{L}\cos(n\pi
+t/L)\sin(n\pi t/L)\,dt$ vanishes, so
+\[
+  C_{0}^{-2}=\frac{e^{2\alpha L}-1}{2\alpha},\qquad
+  C_{n}^{-2}=\frac{L}{2}\Bigl(1+\frac{\alpha^{2}L^{2}}{n^{2}\pi^{2}}\Bigr).
+\]
+At $k=1$, where $\alpha=0$ and $\phi_{0}$ is constant, $C_{0}^{-2}=L$. Eigenfunctions of the
+self-adjoint $H_{\alpha}^{\id}$ with distinct eigenvalues are orthogonal. So the $\phi_{n}$ are
+orthonormal, as used in \Cref{thm:shadow}.
+
+
+\begin{thebibliography}{99}
+\bibitem{companionF4} J.~Z.~Fitch, \emph{The Weight-Four Datum: The Cyclic Jacobi
+  Obstruction in the Traceless Albert Carrier}, companion paper, Every Context Casts a Shadow, 2026.
+\bibitem{companionNAK} J.~Z.~Fitch, \emph{Polynomial-Coefficient Continued Fractions of the NAK
+  Trinity}, companion paper, Every Context Casts a Shadow, 2026.
+\bibitem{companionTwo} J.~Z.~Fitch, \emph{Two Apparatuses Stop Just Short}, companion paper, Every
+  Context Casts a Shadow, 2026.
+\bibitem{DerkachMalamud} V.~A.~Derkach and M.~M.~Malamud, Generalized resolvents and
+  the boundary value problems for Hermitian operators with gaps, \emph{J. Funct.
+  Anal.} \textbf{95} (1991), 1--95.
+\bibitem{BehrndtHassideSnoo} J.~Behrndt, S.~Hassi, and H.~de~Snoo, \emph{Boundary
+  Value Problems, Weyl Functions, and Differential Operators}, Birkh\"auser, 2020.
+\bibitem{BruinierFunke} J.~H.~Bruinier and J.~Funke, On two geometric theta lifts,
+  \emph{Duke Math. J.} \textbf{125} (2004), 45--90.
+\bibitem{BringmannEtAl} K.~Bringmann, A.~Folsom, K.~Ono, and L.~Rolen, \emph{Harmonic
+  Maass Forms and Mock Modular Forms}, AMS Colloq.\ Publ., 2017.
+\bibitem{vdPutSinger} M.~van~der~Put and M.~F.~Singer, \emph{Galois Theory of Linear
+  Differential Equations}, Springer, 2003.
+\bibitem{Andre2000} Y.~Andr\'e, S\'eries Gevrey de type arithm\'etique, I. Th\'eor\`emes de
+  puret\'e et de dualit\'e, \emph{Ann. of Math.} \textbf{151} (2000), 705--740.
+\bibitem{Beukers2006} F.~Beukers, A refined version of the Siegel--Shidlovskii theorem,
+  \emph{Ann. of Math.} \textbf{163} (2006), 369--379.
+\bibitem{Koornwinder1984} T.~H.~Koornwinder, Jacobi functions and analysis on
+  noncompact semisimple Lie groups, in \emph{Special Functions: Group Theoretical
+  Aspects and Applications}, R.~A.~Askey, T.~H.~Koornwinder, W.~Schempp (eds.),
+  Reidel, 1984, pp.~1--85.
+\end{thebibliography}
+
+\end{document}
